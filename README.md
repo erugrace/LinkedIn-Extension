@@ -9,7 +9,7 @@ This repository currently documents product direction and the proposed first-rel
 | Area | Current decision | Product meaning |
 | --- | --- | --- |
 | Profile capture | Profile page | The user starts Recall while viewing a person's profile. |
-| Networking intention | Optional | A person can be saved without entering a reason. |
+| Networking intention | Compulsory | A person can be saved without entering a reason. |
 | Voice retention | Summary only | Audio and raw transcript are temporary; only the summary the user approves is retained. |
 | Invitation acceptance | Both automatic and manual | Manual status updates are part of the planned MVP. Automatic detection is pursued only through an authorized, reliable method. |
 | First platform | Chrome extension | The browser experience is the first platform to validate. |
