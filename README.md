@@ -8,34 +8,35 @@ This repository currently documents product direction and the proposed first-rel
 
 | Area | Current decision | Product meaning |
 | --- | --- | --- |
-| Profile capture | Profile page | The user starts Recall while viewing a person's profile. |
+| Profile capture | Profile page | The user has the option to start Recall while viewing a person's profile or Auto capture  |
 | Networking intention | Compulsory | A person should be saved with the intent of connection |
 | Voice retention | Summary only | Audio and raw transcript are temporary; only the summary the user approves is retained. |
-| Invitation acceptance | Both automatic and manual | Manual status updates are part of the planned MVP. Automatic detection is pursued only through an authorized, reliable method. |
+| Invitation acceptance | Both automatic and manual | Manual status updates are part of the planned MVP. Automatic detection is pursued through gmail updates from linkedin. |
 | First platform | Chrome extension | The browser experience is the first platform to validate. |
 
 ## Core workflow
 
 1. The user opens a professional profile and invokes Recall.
-2. The user saves the profile reference and confirms or supplies the contact details.
-3. Recall offers an optional networking intention and private notes.
-4. The user types notes or chooses to record a voice note.
-5. Recall transcribes and summarizes a voice note.
+2. The user saves the profile reference and confirms or supplies the contact details
+3. Recall offers entering brief networking intention and optional notes.
+4. The user types the notes or chooses to record a voice note.
+5. Recall transcribes and summarizes the voice note.
 6. The user reviews and can edit the proposed summary, then explicitly approves saving it.
 7. Recall keeps the profile reference and approved context for that contact.
-8. When the invitation is accepted, Recall resurfaces the context. This can happen automatically only if a permitted and dependable method is validated; users can also update acceptance manually.
+8. If user is manually trying to enter a contact on the website, the name and the profile URL would be compulsory as well as the network intention. 
+9. When the invitation is accepted, Recall resurfaces the context and sends it as a pop up and a text message. The email is sensed automatically if the user receives updates on connection acceptance via emails.
 
 ## Planned first-release scope
 
 - User-initiated profile capture with a reviewable profile URL and user-entered or user-corrected details.
 - Duplicate detection, primarily using a normalized profile URL rather than a person's name alone.
-- Optional suggested intention and a custom intention.
-- Typed private notes and voice notes.
+-Compulsory custom intention
+- Typed notes(could be used voice feature).
 - Transcription and summarization with an editable review step and explicit save approval.
 - Contact status and interaction history.
 - Manual invitation acceptance updates.
-- Investigation of automatic acceptance detection through an authorized email or official integration route.
-- Acceptance notifications, follow-up reminders, and editable follow-up drafts.
+- Investigation of automatic acceptance detection through gmails from LinkedIn.
+- Acceptance notifications, follow-up reminders after 3 and 7 days, and editable notes or follow-up drafts(Placeholder: Add notes or follow up drafts).
 - A contact dashboard with search and filtering, plus edit, delete, and personal data export.
 - Minimal browser permissions and transparent explanation of what is stored and discarded.
 
@@ -60,20 +61,26 @@ The proposed relationship lifecycle is **Saved → Pending → Accepted → Foll
 
 ## Open product and implementation decisions
 
-- Whether Recall may read any profile-page content, or whether the first version should rely on a user-confirmed URL and user-entered details.
-- Which voice transcription and AI summarization providers meet the product's retention, training-use, deletion, and processing requirements.
+- Which voice transcription and AI summarization providers meet the product's retention, training-use, deletion, and processing requirements. - Transformer.js because it keeps the model small, free and keeps it on the browser. It might not have the same performance across different devices or browser type. 
 - Database and authentication approach.
-- Notification delivery surface, behavior when Chrome is closed, and snooze or dismissal controls.
-- Follow-up reminder timing.
-- Whether an authorized, reliable automatic acceptance route exists.
-- How acceptance notifications are matched to contacts, deduplicated, and explained to users.
+	•	Use the same Google or Microsoft account for sign-in and email connection, but ask for mailbox access separately.
+	•	Reliable acceptance detection needs a backend so it can work while Chrome is closed.
+	•	Keep notes local for now; have the backend check email and send Recall only the likely acceptance event.
+	•	Without a backend, email detection only works while the extension is active.
 
-These items are unresolved; the product plan does not select a provider, stack, or automatic detection method.
+- Notification delivery surface, behavior when Chrome is closed, and snooze or dismissal controls.
+  •	Default using text messages, an option to acknowlege or snooze to get a reminder in three or seven days. 
+- Follow-up reminder timing.
+  •	3 days, 7 days if marked incomplete in the database after connection acceptance
+- Whether an authorized, reliable automatic acceptance route exists.
+  •	If backend exists, gmail showing approved acceptance is a reliable route.
+- How acceptance notifications are matched to contacts, deduplicated, and explained to users.
+  •	Acceptance notifications in the emails from linkedin. Recall uses the link from the email to crossmatch from the database to send data stored from the database if the accept if from a saved contact. 
 
 ## Future milestones
 
 1. **Networking memory assistant:** save professional connections, retain approved context, and retrieve it when useful.
 2. **Networking intelligence / Recall Wrap:** if a permitted account archive is available, inspect its actual contents before committing to year-in-review metrics or insights.
-3. **Broader relationship platform:** explore additional professional platforms, calendar integration, richer relationship history, and personalized follow-up recommendations.
+3. **Broader relationship platform:** explore additional professional platforms, calendar integration, richer relationship history, and personalized follow-up recommendations(like duolingo)
 
 See [PRD.md](PRD.md) for the detailed product requirements and unresolved risks.
