@@ -1,0 +1,12 @@
+{
+  "name": "@recall/extension",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-assets.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@recall/contracts": "workspace:*"
+  }
+}

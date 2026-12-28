@@ -84,3 +84,30 @@ The proposed relationship lifecycle is **Saved → Pending → Accepted → Foll
 3. **Broader relationship platform:** explore additional professional platforms, calendar integration, richer relationship history, and personalized follow-up recommendations(like duolingo)
 
 See [PRD.md](PRD.md) for the detailed product requirements and unresolved risks.
+
+## Repository layout
+
+```text
+apps/
+  extension/       Chrome extension (Manifest V3)
+  mail-service/    Backend API and future email acceptance monitoring
+packages/
+  contracts/       Shared TypeScript API and event contracts
+docs/              Architecture and data-flow notes
+```
+
+The extension and mail service are separate applications in one pnpm workspace. Contact data remains local to the extension for now; the backend is a scaffold and does not yet connect to an email provider or provide account authentication.
+
+## Development setup
+
+Requirements: Node.js 22 or newer and pnpm 10.
+
+```sh
+pnpm install
+pnpm build
+pnpm dev:api
+```
+
+The backend health endpoint is `http://localhost:3001/healthz`. To load the extension in Chrome, build it with `pnpm build:extension`, open `chrome://extensions`, enable Developer mode, and choose **Load unpacked** with `apps/extension/dist`.
+
+See [docs/architecture.md](docs/architecture.md) for the current app boundaries and planned next steps.
