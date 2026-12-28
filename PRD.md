@@ -6,7 +6,7 @@
 
 ## 1. Summary
 
-Recall helps users remember why they saved or connected with a professional contact and brings that context back when it is useful. The initial product is a Chrome extension centered on a user-initiated profile-page workflow. Users can save a person, optionally record an intention, add private typed notes or a voice note, and manage the contact's invitation and follow-up status.
+Recall helps users remember why they saved or connected with a professional contact and brings that context back when it is useful. The initial product is a Chrome extension centered on a user-initiated profile-page workflow. Users can save a person,  record an intention, add private typed notes or a voice note for follow up or more context, and manage the contact's invitation and follow-up status.
 
 For voice notes, Recall should turn the recording into a summary that the user can review and edit. Only the explicitly approved summary is retained. Manual invitation acceptance updates are required for the MVP. Automatic acceptance detection is an investigation and can ship only if a permitted and reliable route is established.
 
@@ -14,14 +14,13 @@ This document captures the current product direction and proposed scope. It does
 
 ## 2. Product decisions
 
-| Decision area | Decision | Requirement implication |
+| Area | Current decision | Product meaning |
 | --- | --- | --- |
-| Profile capture | Profile page | User begins the save flow while viewing the person's profile. |
-| Intent | Optional | Saving a contact does not require a networking reason. |
-| Voice retention | Summary only | Audio and raw transcript are temporary; only a user-approved summary is stored. |
-| Acceptance detection | Both | Include manual updates and investigate automatic detection. Automatic detection is conditional on authorization and reliability. |
-| Platform | Chrome | Design and validate the browser experience first. |
-
+| Profile capture | Profile page | The user has the option to start Recall while viewing a person's profile or Auto capture  |
+| Networking intention | Compulsory | A person should be saved with the intent of connection |
+| Voice retention | Summary only | Audio and raw transcript are temporary; only the summary the user approves is retained. |
+| Invitation acceptance | Both automatic and manual | Manual status updates are part of the planned MVP. Automatic detection is pursued through gmail updates from linkedin. |
+| First platform | Chrome extension | The browser experience is the first platform to validate. |
 ## 3. Problem and goals
 
 Professional networking creates useful but easily forgotten context: why a person was saved, what the user hoped to discuss, and what they intended to do after an invitation was accepted. Recall should preserve this context and make it easy to retrieve at the right time.
