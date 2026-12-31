@@ -7,11 +7,36 @@
   </head>
   <body>
     <main>
-      <h1>Recall</h1>
-      <p>Preview the current tab URL. Recall will not read the page content.</p>
+      <h1>Save a contact</h1>
+      <!-- <p>Preview the current tab URL. Recall will not read the page content.</p> -->
       <button id="preview-url" type="button">Preview current URL</button>
       <output id="current-url" aria-live="polite">No URL previewed yet.</output>
+
+      <form id = "contact-form"> 
+        <label for="profile-url">LinkedIn Profile URL</label>
+        <input id="profile-url" name="profileUrl" type="url" required/>
+
+        <label for="contact-name">Name (Optional)</label>
+        <input id="contact-name" name="name" type="text"/>
+
+        <label for="intention">Why do you want to connect?</label>
+        <textarea id="intention" name="intention" required></textarea>
+
+        <label for="notes">Notes (Optional)</label>
+        <textarea id="notes" name="notes" ></textarea>
+
+        <button id="save-contact" type="button">Save Contact</button>
+        <p id="contact-status" role="status" aria-live="polite"></p>
+      </form>
     </main>
-    <script src="./popup.js"></script>
+    <script  type= "module" src="./popup.js"></script>
   </body>
 </html>
+
+
+
+
+
+
+
+
