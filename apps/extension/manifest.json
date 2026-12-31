@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Recall",
+  "version": "0.1",
+  "action": {
+    "default_title": "Open Recall",
+    "default_popup": "src/popup/index.html"
+  },
+  "permissions": ["activeTab"]
+}
